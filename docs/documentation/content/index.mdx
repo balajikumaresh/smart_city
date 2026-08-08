@@ -1,0 +1,169 @@
+---
+title: UrbanReflex
+description: Smart City intelligence platform — overview, setup, and docs map
+---
+
+# UrbanReflex
+
+<img
+  src="https://lh3.googleusercontent.com/d/13S8-5iyJ0gnvT_wIFRnAVPxeNz8_7E5Q"
+  alt="UrbanReflex Banner"
+  style={{ width: "100%", marginTop: "12px", borderRadius: "8px" }}
+/>
+
+
+{/* prettier-ignore-start */}
+
+<div className="flex flex-wrap items-center justify-center gap-2">
+  <a href="https://nextjs.org/">
+    <img
+      src="https://img.shields.io/badge/Next.js-16.0-black?logo=next.js&logoColor=white"
+      alt="Next.js"
+    />
+  </a>
+  <a href="https://tailwindcss.com/">
+    <img
+      src="https://img.shields.io/badge/Tailwind-3.4-38bdf8?logo=tailwind-css&logoColor=white"
+      alt="Tailwind CSS"
+    />
+  </a>
+  <a href="https://react.dev/">
+    <img
+      src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black"
+      alt="React"
+    />
+  </a>
+  <a href="https://www.etsi.org/deliver/etsi_gs/CIM/001_099/009/01.08.01_60/gs_CIM009v010801p.pdf">
+    <img
+      src="https://img.shields.io/badge/NGSI--LD-Compliant-00A3E0"
+      alt="NGSI-LD"
+    />
+  </a>
+  <a href="LICENSE">
+    <img
+      src="https://img.shields.io/badge/License-GPL3-green.svg"
+      alt="License"
+    />
+  </a>
+  <a href="http://makeapullrequest.com">
+    <img
+      src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"
+      alt="PRs Welcome"
+    />
+  </a>
+</div>
+
+## Highlights
+
+- Real-time NGSI-LD context (RoadSegment, Streetlight, WeatherObserved, AirQualityObserved, POI, CitizenReport).
+- Citizen reporting: create/list/update/delete + NLP classification and POI-based priority.
+- AI chatbot: streaming/non-streaming; optional vector search (Pinecone) for RAG.
+- Admin health/stats endpoints; Swagger/ReDoc/OpenAPI schema.
+- One-command setup with Just + UV + Docker Compose (MongoDB, Orion-LD).
+
+---
+
+## Quick Start
+
+```bash
+# 1) Clone
+git clone https://github.com/minhe51805/UrbanReflex.git
+cd UrbanReflex
+
+# 2) Install all deps (UV + backend + frontend)
+just install
+
+# 3) Generate env files
+just setup-env   # .env and src/frontend/.env.local
+
+# 4) Run dev stack (MongoDB, Orion-LD, scheduler if configured, backend/frontend)
+just dev
+```
+Services: Frontend http://localhost:3000 • Backend http://localhost:8000 (Swagger /docs) • Orion-LD http://localhost:1026 • MongoDB localhost:27017.  
+Run separately: `just backend-dev`, `just frontend-dev`, DB only: `just db-start`.
+
+Minimal env (backend):
+```bash
+MONGODB_URI=mongodb://localhost:27017
+MONGODB_DB_NAME=urbanreflex
+ORION_LD_URL=http://localhost:1026
+GEMINI_API_KEY=        # optional for chatbot
+PINECONE_API_KEY=      # optional for RAG
+OPENAQ_API_KEY=        # optional, mock if absent
+OPENWEATHER_API_KEY=   # optional, mock if absent
+SECRET_KEY=change_me
+ALLOWED_ORIGINS=http://localhost:3000,http://localhost:8000
+```
+Frontend `.env.local`:
+```bash
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+---
+
+## Services & URLs
+
+- Base (dev): `http://localhost:8000`
+- Docs: `/docs` (Swagger), `/redoc`, schema `/openapi.json`
+- API namespace: `/api/v1/`
+- Orion-LD: `http://localhost:1026/ngsi-ld/v1` (direct NGSI-LD operations)
+
+---
+
+## Architecture
+
+- **Backend:** FastAPI, async, Pydantic, OpenAPI, SSE chatbot.
+- **Data layer:** MongoDB; Orion-LD for NGSI-LD; Pinecone optional; Redis (planned) for cache/rate-limit.
+- **AI:** Gemini Pro; RAG optional with vector search.
+- **Docs/frontend:** Next.js 15 static export (Fumadocs), Tailwind 4; GitHub Pages basePath supported (`GITHUB_PAGES=true` → `/UrbanReflex`).
+
+See full diagrams in [`ARCHITECTURE.md`](https://github.com/minhe51805/UrbanReflex/blob/main/docs/ARCHITECTURE.md).
+
+<img
+  src="https://media.discordapp.net/attachments/1048439092154740836/1447263130039357480/Gemini_Generated_Image_vht8b3vht8b3vht8.png?ex=6936fc53&is=6935aad3&hm=727d081965f355ce91da79f44b8067d930f44e06ec2cb5850f763d219f9435d1&=&format=webp&quality=lossless"
+  alt="UrbanReflex Architecture"
+  style={{ width: "100%", marginTop: "12px", borderRadius: "8px" }}
+/>
+
+---
+
+## Tech Stack
+
+- **Backend:** FastAPI, Python 3.10+, httpx, Pydantic 2, Uvicorn, APScheduler (planned).
+- **Data/Context:** MongoDB, Orion-LD (NGSI-LD), Pinecone (optional vectors).
+- **AI:** Gemini Pro (google-generativeai).
+- **Docs/UI:** Next.js 15, React 18, Tailwind 4, Fumadocs MDX; static export.
+
+---
+
+## Documentation
+
+- Setup: [`DEVELOPMENT_SETUP.md`](https://github.com/minhe51805/UrbanReflex/blob/main/docs/DEVELOPMENT_SETUP.md)
+- API: [`API_REFERENCE.md`](https://github.com/minhe51805/UrbanReflex/blob/main/docs/API_REFERENCE.md)
+- Data model: [`DATA_MODEL_AND_ENTITIES.md`](https://github.com/minhe51805/UrbanReflex/blob/main/docs/DATA_MODEL_AND_ENTITIES.md)
+- User guide: [`USER_GUIDE.md`](https://github.com/minhe51805/UrbanReflex/blob/main/docs/USER_GUIDE.md)
+- Architecture: [`ARCHITECTURE.md`](https://github.com/minhe51805/UrbanReflex/blob/main/docs/ARCHITECTURE.md)
+- Code style: [`CODE_STYLE_GUIDE.md`](https://github.com/minhe51805/UrbanReflex/blob/main/docs/CODE_STYLE_GUIDE.md)
+
+---
+
+## Commands (Just)
+
+```bash
+just install       # Install UV + backend + frontend deps
+just setup-env     # Create .env and .env.local
+just dev           # Start DBs + show backend/frontend instructions
+just backend-dev   # FastAPI dev server (8000)
+just frontend-dev  # Frontend dev server (3000)
+just db-start      # MongoDB + Orion-LD
+just db-logs       # Tail DB logs
+just test          # Backend tests
+just format        # Black + Prettier
+just lint          # Flake8 + ESLint
+```
+
+---
+
+## License
+
+GPL-3.0. See [`LICENSE`](https://github.com/minhe51805/UrbanReflex/blob/main/LICENSE). Contributions welcome—PRs are appreciated.

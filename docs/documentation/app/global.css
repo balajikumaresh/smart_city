@@ -1,0 +1,650 @@
+@import "fumadocs-ui/style.css";
+@import "tailwindcss";
+
+/* Neobrutalism Theme - Black, White, Yellow */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --primary: 45 100% 51%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 45 100% 51%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 0%;
+    --input: 0 0% 96%;
+    --ring: 45 100% 51%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+    --primary: 45 100% 51%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 45 100% 51%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 100%;
+    --input: 0 0% 15%;
+    --ring: 45 100% 51%;
+    --radius: 0.5rem;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+}
+
+/* Fumadocs Overrides */
+@layer components {
+  /* Hide duplicate sidebar logos */
+  aside[data-fumadocs-sidebar] > *:not(:has([role="search"])):not(:has(nav)):has(img),
+  aside[data-fumadocs-sidebar] > a:first-child,
+  aside[data-fumadocs-sidebar] > div:not(.sidebar-logo-banner):first-child,
+  aside[data-fumadocs-sidebar] > div:nth-child(2):not(.sidebar-logo-banner):not(:has([role="search"])) {
+    display: none !important;
+  }
+
+  /* ===== NEOBRUTALISM HEADER + SIDEBAR ===== */
+  
+  /* Header (Navbar) - Neobrutalism Style */
+  nav[data-fumadocs-navbar],
+  header[data-fumadocs-navbar] {
+    background-color: #ffffff !important;
+    border-bottom: 4px solid #000000 !important;
+    box-shadow: none !important;
+  }
+
+  .dark nav[data-fumadocs-navbar],
+  .dark header[data-fumadocs-navbar] {
+    background-color: #000000 !important;
+    border-bottom: 4px solid #ffffff !important;
+  }
+
+  nav[data-fumadocs-navbar] *,
+  header[data-fumadocs-navbar] * {
+    color: #000000 !important;
+    font-weight: 700 !important;
+  }
+
+  .dark nav[data-fumadocs-navbar] *,
+  .dark header[data-fumadocs-navbar] * {
+    color: #ffffff !important;
+  }
+
+  nav[data-fumadocs-navbar] a:hover,
+  header[data-fumadocs-navbar] a:hover {
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,1) !important;
+    transform: translate(-1px, -1px);
+  }
+
+  .dark nav[data-fumadocs-navbar] a:hover,
+  .dark header[data-fumadocs-navbar] a:hover {
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 2px 2px 0px 0px rgba(255,255,255,1) !important;
+  }
+
+  /* Sidebar - Neobrutalism Style */
+  aside[data-fumadocs-sidebar] {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff !important;
+    border-right: 4px solid #000000 !important;
+  }
+
+  .dark aside[data-fumadocs-sidebar] {
+    background-color: #000000 !important;
+    border-right: 4px solid #ffffff !important;
+  }
+  
+  aside[data-fumadocs-sidebar] > :where(div, header):has(button[aria-label*="Toggle"], [role="search"]) {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  aside[data-fumadocs-sidebar] [role="search"],
+  aside[data-fumadocs-sidebar] form {
+    flex: 1;
+  }
+
+  aside[data-fumadocs-sidebar] *,
+  aside[data-fumadocs-sidebar] a,
+  aside[data-fumadocs-sidebar] button,
+  aside[data-fumadocs-sidebar] input,
+  aside[data-fumadocs-sidebar] span,
+  aside[data-fumadocs-sidebar] div {
+    color: #000000 !important;
+    font-weight: 700 !important;
+  }
+
+  .dark aside[data-fumadocs-sidebar] *,
+  .dark aside[data-fumadocs-sidebar] a,
+  .dark aside[data-fumadocs-sidebar] button,
+  .dark aside[data-fumadocs-sidebar] input,
+  .dark aside[data-fumadocs-sidebar] span,
+  .dark aside[data-fumadocs-sidebar] div {
+    color: #ffffff !important;
+  }
+
+  aside[data-fumadocs-sidebar] a {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0px !important;
+    transition: all 0.15s;
+    border: 2px solid transparent !important;
+    font-weight: 700 !important;
+  }
+
+  aside[data-fumadocs-sidebar] a:hover {
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    box-shadow: 3px 3px 0px 0px rgba(0,0,0,1) !important;
+    transform: translate(-1px, -1px);
+  }
+
+  .dark aside[data-fumadocs-sidebar] a:hover {
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 3px 3px 0px 0px rgba(255,255,255,1) !important;
+  }
+
+  aside[data-fumadocs-sidebar] a[data-active="true"] {
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+    font-weight: 900 !important;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1) !important;
+  }
+
+  .dark aside[data-fumadocs-sidebar] a[data-active="true"] {
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 4px 4px 0px 0px rgba(255,255,255,1) !important;
+  }
+
+  /* Sidebar search input styling */
+  aside[data-fumadocs-sidebar] input[type="search"],
+  aside[data-fumadocs-sidebar] [role="search"] input {
+    background-color: #ffffff !important;
+    border: 2px solid #000000 !important;
+    border-radius: 0px !important;
+    font-weight: 600 !important;
+  }
+
+  .dark aside[data-fumadocs-sidebar] input[type="search"],
+  .dark aside[data-fumadocs-sidebar] [role="search"] input {
+    background-color: #000000 !important;
+    border: 2px solid #ffffff !important;
+  }
+
+  aside[data-fumadocs-sidebar] input[type="search"]:focus,
+  aside[data-fumadocs-sidebar] [role="search"] input:focus {
+    outline: none !important;
+    box-shadow: 3px 3px 0px 0px rgba(0,0,0,1) !important;
+  }
+
+  .dark aside[data-fumadocs-sidebar] input[type="search"]:focus,
+  .dark aside[data-fumadocs-sidebar] [role="search"] input:focus {
+    box-shadow: 3px 3px 0px 0px rgba(255,255,255,1) !important;
+  }
+
+  /* ===== NEOBRUTALISM CONTENT AREA ===== */
+  
+  /* Main content background and text */
+  main,
+  article[data-fumadocs-content],
+  div[data-fumadocs-content] {
+    background-color: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
+  }
+
+  /* Headings - Neobrutalism Style */
+  article h1,
+  article h2,
+  article h3,
+  article h4,
+  article h5,
+  article h6,
+  main h1,
+  main h2,
+  main h3,
+  main h4,
+  main h5,
+  main h6 {
+    color: hsl(var(--foreground)) !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.025em;
+  }
+
+  article h1,
+  main h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  article h2,
+  main h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-top: 2.5rem;
+    border-bottom: 4px solid #000000;
+    padding-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .dark article h2,
+  .dark main h2 {
+    border-bottom: 4px solid #ffffff;
+  }
+
+  article h3,
+  main h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 2rem;
+  }
+
+  /* Paragraphs */
+  article p,
+  main p {
+    color: hsl(var(--foreground)) !important;
+    line-height: 1.75;
+    font-weight: 600;
+  }
+
+  /* Links - Yellow highlight on hover */
+  article a,
+  main a {
+    color: #000000 !important;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: #000000;
+    transition: all 0.15s;
+    font-weight: 700;
+  }
+
+  .dark article a,
+  .dark main a {
+    color: #ffffff !important;
+    text-decoration-color: #ffffff;
+  }
+
+  article a:hover,
+  main a:hover {
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+    text-decoration-color: #000000 !important;
+    padding: 0 4px;
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+  }
+
+  .dark article a:hover,
+  .dark main a:hover {
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+  }
+
+  /* Code blocks - Neobrutalism style */
+  article code,
+  main code {
+    color: #000000 !important;
+    background-color: #ffd60a !important;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0px !important;
+    font-size: 0.875rem;
+    font-family: ui-monospace, monospace;
+    font-weight: 700 !important;
+    border: 2px solid #000000 !important;
+  }
+
+  .dark article code,
+  .dark main code {
+    background-color: #2a2a2a !important;
+    color: #ffd60a !important;
+    border: 2px solid #666666 !important;
+  }
+
+  article pre,
+  main pre {
+    background-color: #000000 !important;
+    border: 4px solid #000000 !important;
+    border-radius: 0px !important;
+    padding: 1.5rem;
+    overflow-x: auto;
+    box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+  }
+
+  .dark article pre,
+  .dark main pre {
+    background-color: #1a1a1a !important;
+    border: 4px solid #444444 !important;
+    box-shadow: 6px 6px 0px 0px rgba(255,255,255,0.1);
+  }
+
+  article pre code,
+  main pre code {
+    background-color: transparent !important;
+    border: 0 !important;
+    padding: 0;
+    color: #00ff00 !important;
+    font-weight: 600 !important;
+  }
+
+  /* Override syntax highlighting colors in light mode */
+  article pre code *,
+  main pre code * {
+    color: #00ff00 !important;
+  }
+
+  .dark article pre code,
+  .dark main pre code {
+    color: #ffd60a !important;
+  }
+
+  /* Override syntax highlighting colors in dark mode */
+  .dark article pre code *,
+  .dark main pre code * {
+    color: #ffd60a !important;
+  }
+
+  /* Lists - Neobrutalism style */
+  article ul,
+  article ol,
+  main ul,
+  main ol {
+    color: hsl(var(--foreground)) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  article li::marker,
+  main li::marker {
+    color: #ffd60a !important;
+    font-weight: 900;
+  }
+
+  article li,
+  main li {
+    font-weight: 600;
+  }
+
+  /* Blockquotes - Neobrutalism style */
+  article blockquote,
+  main blockquote {
+    border-left: 6px solid #ffd60a !important;
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+    padding: 1rem 1rem 1rem 1.5rem;
+    font-style: italic;
+    font-weight: 700;
+    border: 4px solid #000000 !important;
+    border-left-width: 6px !important;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  }
+
+  .dark article blockquote,
+  .dark main blockquote {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 4px solid #444444 !important;
+    border-left-width: 6px !important;
+    border-left-color: #ffd60a !important;
+    box-shadow: 4px 4px 0px 0px rgba(255,255,255,0.1);
+  }
+
+  /* Tables - Neobrutalism style */
+  article table,
+  main table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 4px solid #000000;
+    width: 100%;
+  }
+
+  .dark article table,
+  .dark main table {
+    border: 4px solid #444444;
+  }
+
+  article th,
+  main th {
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+    font-weight: 900 !important;
+    border: 2px solid #000000;
+    padding: 1rem;
+    text-transform: uppercase;
+  }
+
+  .dark article th,
+  .dark main th {
+    background-color: #2a2a2a !important;
+    color: #ffffff !important;
+    border: 2px solid #444444;
+  }
+
+  article td,
+  main td {
+    border: 2px solid #000000;
+    color: hsl(var(--foreground)) !important;
+    padding: 1rem;
+    font-weight: 600;
+  }
+
+  .dark article td,
+  .dark main td {
+    border: 2px solid #444444;
+  }
+
+  /* Buttons - Neobrutalism style */
+  main button[data-fumadocs-button],
+  article button[data-fumadocs-button] {
+    background-color: #ffd60a !important;
+    color: #000000 !important;
+    border-radius: 0px !important;
+    border: 3px solid #000000 !important;
+    padding: 0.75rem 1.5rem;
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    transition: all 0.15s;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  }
+
+  .dark main button[data-fumadocs-button],
+  .dark article button[data-fumadocs-button] {
+    border: 3px solid #000000 !important;
+    box-shadow: 4px 4px 0px 0px rgba(255,214,10,0.5);
+  }
+
+  main button[data-fumadocs-button]:hover,
+  article button[data-fumadocs-button]:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,1) !important;
+  }
+
+  .dark main button[data-fumadocs-button]:hover,
+  .dark article button[data-fumadocs-button]:hover {
+    box-shadow: 2px 2px 0px 0px rgba(255,214,10,0.5) !important;
+  }
+
+  /* Cards - Neobrutalism style */
+  main [data-fumadocs-card],
+  article [data-fumadocs-card] {
+    background-color: hsl(var(--card)) !important;
+    color: hsl(var(--card-foreground)) !important;
+    border: 4px solid #000000 !important;
+    border-radius: 0px !important;
+    padding: 1.5rem;
+    transition: all 0.15s;
+    box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+  }
+
+  .dark main [data-fumadocs-card],
+  .dark article [data-fumadocs-card] {
+    border: 4px solid #444444 !important;
+    box-shadow: 6px 6px 0px 0px rgba(255,255,255,0.1);
+  }
+
+  main [data-fumadocs-card]:hover,
+  article [data-fumadocs-card]:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1) !important;
+  }
+
+  .dark main [data-fumadocs-card]:hover,
+  .dark article [data-fumadocs-card]:hover {
+    box-shadow: 4px 4px 0px 0px rgba(255,255,255,0.15) !important;
+  }
+
+  /* TOC (Table of Contents) - Neobrutalism style */
+  main nav[data-fumadocs-toc],
+  main aside[data-fumadocs-toc],
+  article nav[data-fumadocs-toc],
+  article aside[data-fumadocs-toc] {
+    color: hsl(var(--foreground)) !important;
+    border-left: 4px solid #ffd60a;
+    padding-left: 1rem;
+  }
+
+  main nav[data-fumadocs-toc] a,
+  main aside[data-fumadocs-toc] a,
+  article nav[data-fumadocs-toc] a,
+  article aside[data-fumadocs-toc] a {
+    color: hsl(var(--foreground)) !important;
+    display: block;
+    padding: 0.5rem 0;
+    transition: all 0.15s;
+    font-weight: 700;
+    border-left: 3px solid transparent;
+    padding-left: 0.5rem;
+  }
+
+  main nav[data-fumadocs-toc] a:hover,
+  main aside[data-fumadocs-toc] a:hover,
+  article nav[data-fumadocs-toc] a:hover,
+  article aside[data-fumadocs-toc] a:hover {
+    color: #000000 !important;
+    background-color: #ffd60a;
+    border-left: 3px solid #000000;
+    transform: translateX(2px);
+  }
+
+  .dark main nav[data-fumadocs-toc] a:hover,
+  .dark main aside[data-fumadocs-toc] a:hover,
+  .dark article nav[data-fumadocs-toc] a:hover,
+  .dark article aside[data-fumadocs-toc] a:hover {
+    border-left: 3px solid #ffffff;
+  }
+
+  main nav[data-fumadocs-toc] a[data-active="true"],
+  main aside[data-fumadocs-toc] a[data-active="true"],
+  article nav[data-fumadocs-toc] a[data-active="true"],
+  article aside[data-fumadocs-toc] a[data-active="true"] {
+    color: #000000 !important;
+    font-weight: 900;
+    background-color: #ffd60a;
+    border-left: 4px solid #000000;
+  }
+
+  .dark main nav[data-fumadocs-toc] a[data-active="true"],
+  .dark main aside[data-fumadocs-toc] a[data-active="true"],
+  .dark article nav[data-fumadocs-toc] a[data-active="true"],
+  .dark article aside[data-fumadocs-toc] a[data-active="true"] {
+    border-left: 4px solid #ffffff;
+  }
+
+  /* Scrollbar - Neobrutalism style */
+  aside[data-fumadocs-sidebar]::-webkit-scrollbar {
+    width: 0.75rem;
+  }
+
+  aside[data-fumadocs-sidebar]::-webkit-scrollbar-track {
+    background-color: #ffffff;
+    border-left: 2px solid #000000;
+  }
+
+  .dark aside[data-fumadocs-sidebar]::-webkit-scrollbar-track {
+    background-color: #000000;
+    border-left: 2px solid #ffffff;
+  }
+
+  aside[data-fumadocs-sidebar]::-webkit-scrollbar-thumb {
+    background-color: #ffd60a;
+    border: 2px solid #000000;
+    border-radius: 0px;
+  }
+
+  .dark aside[data-fumadocs-sidebar]::-webkit-scrollbar-thumb {
+    border: 2px solid #ffffff;
+  }
+
+  aside[data-fumadocs-sidebar]::-webkit-scrollbar-thumb:hover {
+    background-color: #000000;
+    border: 2px solid #ffd60a;
+  }
+
+  .dark aside[data-fumadocs-sidebar]::-webkit-scrollbar-thumb:hover {
+    background-color: #ffffff;
+    border: 2px solid #ffd60a;
+  }
+}
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+  opacity: 0;
+}
